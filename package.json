@@ -1,0 +1,71 @@
+{
+  "name": "@omdsh-dev/dsh-session-event-gate",
+  "description": "Stent-backed DSH plugin for controlling session event presentation and persistence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "scripts": {
+    "build": "tsdown --config-loader unrun --config tsdown.config.ts",
+    "lint": "oxlint --config .oxlintrc.json --type-check --deny-warnings src tests",
+    "test": "vitest run",
+    "pack:check": "pnpm pack --dry-run --json"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./policy": {
+      "types": "./lib/policy.d.ts",
+      "default": "./lib/policy.js"
+    },
+    "./stent-handlers": {
+      "types": "./lib/stent-handlers.d.ts",
+      "default": "./lib/stent-handlers.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.js.map",
+    "lib/**/*.d.ts",
+    "lib/**/*.d.ts.map",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "docs/**/*.md"
+  ],
+  "license": "BSD-3-Clause",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1-0 <5.0.0",
+    "@deepseek-ai/schemastery": ">=3.18.1 <4.0.0",
+    "@oh-my-dsh/stent": ">=0.1.1 <0.2.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.1",
+    "@deepseek-ai/cordis-plugin-loader": "1.0.2",
+    "@deepseek-ai/schemastery": "3.18.1",
+    "@oh-my-dsh/stent": "0.1.1",
+    "@types/node": "^22.20.0",
+    "oxlint": "1.76.0",
+    "oxlint-tsgolint": "7.0.2001",
+    "tsdown": "^0.22.14",
+    "typescript": "^6.0.3",
+    "unrun": "^0.3.1",
+    "vitest": "^4.1.10"
+  }
+}

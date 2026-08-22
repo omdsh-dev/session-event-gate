@@ -1,0 +1,10 @@
+packages:
+  - .
+
+autoInstallPeers: false
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@oh-my-dsh/stent@0.1.1'
